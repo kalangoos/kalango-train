@@ -1,0 +1,107 @@
+[
+  {
+    "index": 0,
+    "user": "Pode planejar um fluxo para preparar viagem? Os passos são sincronizar os arquivos, baixar os mapas para usar sem internet e ativar o modo economia de energia.",
+    "expected": {
+      "name": "fluxos__planejar",
+      "arguments": {
+        "nome": "Preparar viagem",
+        "passos": [
+          "Sincronizar os arquivos",
+          "Baixar os mapas para usar sem internet",
+          "Ativar o modo economia de energia"
+        ]
+      }
+    },
+    "tool_calls": 1,
+    "name": "fluxos__planejar",
+    "name_ok": true,
+    "arguments": {
+      "nome": "Preparar viagem",
+      "passos": [
+        "Sincronizar os arquivos",
+        "Baixar os mapas para usar sem internet",
+        "Ativar o modo economia de energia"
+      ]
+    },
+    "arguments_json_ok": true,
+    "content": "",
+    "finish_reason": "tool_calls",
+    "seconds": 0.92,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 425,
+      "prompt_ms": 717.325,
+      "prompt_per_token_ms": 1.6878235294117647,
+      "prompt_per_second": 592.4790018471404,
+      "predicted_n": 61,
+      "predicted_ms": 189.357,
+      "predicted_per_token_ms": 3.15595,
+      "predicted_per_second": 316.86180072561353
+    }
+  },
+  {
+    "index": 6,
+    "user": "Abre o gravador de áudio, por favor.",
+    "expected": {
+      "name": "apps__abrir",
+      "arguments": {
+        "nome": "Gravador de áudio"
+      }
+    },
+    "tool_calls": 1,
+    "name": "apps__abrir",
+    "name_ok": true,
+    "arguments": {
+      "nome": "Gravador de áudio"
+    },
+    "arguments_json_ok": true,
+    "content": "",
+    "finish_reason": "tool_calls",
+    "seconds": 0.11,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 394,
+      "prompt_ms": 36.01,
+      "prompt_per_token_ms": 0.09139593908629441,
+      "prompt_per_second": 10941.405165231881,
+      "predicted_n": 25,
+      "predicted_ms": 73.981,
+      "predicted_per_token_ms": 3.0825416666666663,
+      "predicted_per_second": 324.40761817223347
+    }
+  },
+  {
+    "index": 8,
+    "user": "Me lembra de comprar pão hoje às 18h.",
+    "expected": {
+      "name": "lembretes__criar",
+      "arguments": {
+        "texto": "Comprar pão",
+        "quando": "hoje às 18h"
+      }
+    },
+    "tool_calls": 1,
+    "name": "lembretes__criar",
+    "name_ok": true,
+    "arguments": {
+      "texto": "Comprar pão",
+      "quando": "hoje às 18h"
+    },
+    "arguments_json_ok": true,
+    "content": "",
+    "finish_reason": "tool_calls",
+    "seconds": 0.16,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 395,
+      "prompt_ms": 34.207,
+      "prompt_per_token_ms": 0.0866,
+      "prompt_per_second": 11547.344110854503,
+      "predicted_n": 40,
+      "predicted_ms": 117.118,
+      "predicted_per_token_ms": 3.003025641025641,
+      "predicted_per_second": 332.99748971123137
+    }
+  }
+]

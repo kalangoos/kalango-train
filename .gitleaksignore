@@ -1,0 +1,4 @@
+# Valores inventados dos testes do redator de segredos e do envio a um servidor próprio (x.example).
+crates/train-runner/src/remote.rs:generic-api-key:477
+crates/train-ingest/src/redact.rs:private-key:243
+crates/train-ingest/src/redact.rs:jwt:247

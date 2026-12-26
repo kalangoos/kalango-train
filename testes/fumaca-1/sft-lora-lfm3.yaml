@@ -1,0 +1,43 @@
+# FUMACA-1: SFT + LoRA on LFM3-1.7B with the tiny synthetic tool-calling set (docs/FUMACA-1.md).
+# liquid-finetune f773cb715c34320d587f6c456ec0c031330c87c4; outputs go to $OUTPUT_DIR/fumaca_1/<run>.
+project_name: "fumaca_1"
+model_name: "LiquidAI/LFM3-1.7B" # offline: revision 1da06bec6a819da10b54c67e5c90972b46d81871 from the HF cache
+training_type: "sft"
+
+dataset:
+  type: "sft"
+  train_path: "./treino.jsonl" # 60 conversations
+  val_path: "./avaliacao.jsonl" # the 10 held-out ones: eval loss per epoch
+
+training_config:
+  extends: "DEFAULT_SFT" # single GPU: the runner drops its DeepSpeed block
+  num_train_epochs: 3
+  per_device_train_batch_size: 4
+  per_device_eval_batch_size: 4
+  gradient_accumulation_steps: 1
+  learning_rate: 2.0e-4 # LoRA; DEFAULT_SFT's 5e-5 is for full fine-tuning
+  warmup_ratio: 0.1
+  max_length: 1024 # the longest row has 578 tokens
+  assistant_only_loss: true # the LFM3 template marks assistant turns with {% generation %}
+  bf16: true
+  gradient_checkpointing: true
+  logging_steps: 1
+  save_strategy: "epoch"
+  eval_strategy: "epoch"
+  seed: 42
+
+peft_config:
+  extends: "DEFAULT_LORA" # r=8, alpha=16, dropout=0.1
+  use_peft: true
+  # DEFAULT_LORA's list minus self_attn.out_proj (it does not exist in LFM3); every name below exists in LFM3-1.7B
+  target_modules:
+    - "feed_forward.w1"
+    - "feed_forward.w2"
+    - "feed_forward.w3"
+    - "self_attn.q_proj"
+    - "self_attn.k_proj"
+    - "self_attn.v_proj"
+    - "self_attn.o_proj"
+    - "self_attn.gate_proj"
+    - "conv.in_proj"
+    - "conv.out_proj"

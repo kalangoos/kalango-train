@@ -1,0 +1,10 @@
+/target
+*.gguf
+*.safetensors
+*.db
+*.db-wal
+*.db-shm
+/venv
+.venv
+target-evidencias/
+target-evidencias-*/

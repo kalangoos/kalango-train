@@ -1,0 +1,20 @@
+{"id": "geral-01", "messages": [{"role": "user", "content": "Qual é a capital do Brasil? Responda em poucas palavras."}, {"role": "assistant", "content": "Brasília"}]}
+{"id": "geral-02", "messages": [{"role": "user", "content": "Qual é a capital da França? Responda em poucas palavras."}, {"role": "assistant", "content": "Paris"}]}
+{"id": "geral-03", "messages": [{"role": "user", "content": "Quanto é 7 vezes 8? Responda em poucas palavras."}, {"role": "assistant", "content": "56"}]}
+{"id": "geral-04", "messages": [{"role": "user", "content": "Quanto é 15 mais 27? Responda em poucas palavras."}, {"role": "assistant", "content": "42"}]}
+{"id": "geral-05", "messages": [{"role": "user", "content": "Em que continente fica o Egito? Responda em poucas palavras."}, {"role": "assistant", "content": "África"}]}
+{"id": "geral-06", "messages": [{"role": "user", "content": "Qual é o maior planeta do sistema solar? Responda em poucas palavras."}, {"role": "assistant", "content": "Júpiter"}]}
+{"id": "geral-07", "messages": [{"role": "user", "content": "Quantos dias tem uma semana? Responda em poucas palavras."}, {"role": "assistant", "content": "7"}]}
+{"id": "geral-08", "messages": [{"role": "user", "content": "Qual é a fórmula química da água? Responda em poucas palavras."}, {"role": "assistant", "content": "H2O"}]}
+{"id": "geral-09", "messages": [{"role": "user", "content": "Qual é a capital de Portugal? Responda em poucas palavras."}, {"role": "assistant", "content": "Lisboa"}]}
+{"id": "geral-10", "messages": [{"role": "user", "content": "Quanto é 100 dividido por 4? Responda em poucas palavras."}, {"role": "assistant", "content": "25"}]}
+{"id": "geral-11", "messages": [{"role": "user", "content": "Qual oceano banha a costa do Brasil? Responda em poucas palavras."}, {"role": "assistant", "content": "Atlântico"}]}
+{"id": "geral-12", "messages": [{"role": "user", "content": "Quantos minutos tem uma hora? Responda em poucas palavras."}, {"role": "assistant", "content": "60"}]}
+{"id": "geral-13", "messages": [{"role": "user", "content": "Qual é o plural de 'pão'? Responda em poucas palavras."}, {"role": "assistant", "content": "pães"}]}
+{"id": "geral-14", "messages": [{"role": "user", "content": "Qual é a capital do Japão? Responda em poucas palavras."}, {"role": "assistant", "content": "Tóquio"}]}
+{"id": "geral-15", "messages": [{"role": "user", "content": "Quanto é 9 ao quadrado? Responda em poucas palavras."}, {"role": "assistant", "content": "81"}]}
+{"id": "geral-16", "messages": [{"role": "user", "content": "Que gás as plantas absorvem na fotossíntese? Responda em poucas palavras."}, {"role": "assistant", "content": "carbono"}]}
+{"id": "geral-17", "messages": [{"role": "user", "content": "Qual é o menor número primo? Responda em poucas palavras."}, {"role": "assistant", "content": "2"}]}
+{"id": "geral-18", "messages": [{"role": "user", "content": "Em que país fica a cidade de Buenos Aires? Responda em poucas palavras."}, {"role": "assistant", "content": "Argentina"}]}
+{"id": "geral-19", "messages": [{"role": "user", "content": "Quantos lados tem um hexágono? Responda em poucas palavras."}, {"role": "assistant", "content": "6"}]}
+{"id": "geral-20", "messages": [{"role": "user", "content": "Qual é a língua oficial do Brasil? Responda em poucas palavras."}, {"role": "assistant", "content": "português"}]}

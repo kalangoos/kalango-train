@@ -1,0 +1,484 @@
+[
+ [
+  "modelos",
+  "ciclo-janela",
+  "modelos:models",
+  "clicar:registro-candidato-7c41e09ab2d5;espera:0.5;afastar",
+  {
+   "KALANGO_TRAIN_CAPTURA_APROVADO": "candidato-7c41e09ab2d5"
+  }
+ ],
+ [
+  "modelos-lista",
+  "ciclo-janela",
+  "modelos:models",
+  "",
+  {
+   "KALANGO_TRAIN_CAPTURA_APROVADO": "candidato-7c41e09ab2d5"
+  }
+ ],
+ [
+  "modelos-registro-lista",
+  "ciclo-janela",
+  "modelos:models",
+  "",
+  {
+   "KALANGO_TRAIN_CAPTURA_APROVADO": "candidato-7c41e09ab2d5"
+  }
+ ],
+ [
+  "modelos-registro-candidato",
+  "ciclo-janela",
+  "modelos:models",
+  "clicar:registro-candidato-7c41e09ab2d5;espera:0.5;afastar",
+  {
+   "KALANGO_TRAIN_CAPTURA_APROVADO": "candidato-7c41e09ab2d5"
+  }
+ ],
+ [
+  "modelos-promocao",
+  "ciclo-janela",
+  "modelos:models",
+  "clicar:registro-candidato-7c41e09ab2d5;espera:0.5;afastar",
+  {
+   "KALANGO_TRAIN_CAPTURA_APROVADO": "candidato-7c41e09ab2d5"
+  }
+ ],
+ [
+  "modelos-registro-ativo",
+  "ciclo-janela",
+  "modelos:models",
+  "clicar:registro-candidato-c13f5a90d27e;espera:0.5;afastar",
+  {
+   "KALANGO_TRAIN_CAPTURA_APROVADO": "candidato-7c41e09ab2d5"
+  }
+ ],
+ [
+  "modelos-candidato-reprovado",
+  "ciclo-janela",
+  "modelos:models",
+  "clicar:registro-candidato-5b0e7d3f1a48;espera:0.5;afastar",
+  {}
+ ],
+ [
+  "modelos-reprovado",
+  "ciclo-janela",
+  "modelos:models",
+  "clicar:registro-candidato-5b0e7d3f1a48;espera:0.5;afastar",
+  {}
+ ],
+ [
+  "modelos-promocao-em-andamento",
+  "ciclo-janela",
+  "modelos:models",
+  "clicar:registro-candidato-7c41e09ab2d5;espera:0.5;afastar",
+  {
+   "KALANGO_TRAIN_CAPTURA_VIVO": "promocao:candidato-7c41e09ab2d5:61:99"
+  }
+ ],
+ [
+  "modelos-fumaca-falhou-e-voltou",
+  "ciclo-janela",
+  "modelos:models",
+  "clicar:registro-candidato-7c41e09ab2d5;espera:0.5;afastar",
+  {
+   "KALANGO_TRAIN_CENA": "fumaca-falhou"
+  }
+ ],
+ [
+  "dialogo-confirmar-promocao",
+  "ciclo-janela",
+  "modelos:models",
+  "clicar:registro-candidato-7c41e09ab2d5;espera:0.5;clicar:promover;espera:0.5;afastar",
+  {
+   "KALANGO_TRAIN_CAPTURA_APROVADO": "candidato-7c41e09ab2d5"
+  }
+ ],
+ [
+  "dialogo-restaurar-ponto",
+  "ciclo-janela",
+  "modelos:models",
+  "clicar:registro-candidato-7c41e09ab2d5;espera:0.5;clicar:modelo-voltar;espera:0.5;afastar",
+  {
+   "KALANGO_TRAIN_CENA": "compor-"
+  }
+ ],
+ [
+  "dialogo-modelo-de-fabrica",
+  "ciclo-janela",
+  "modelos:models",
+  "clicar:modelo-fabrica;espera:0.5;afastar",
+  {}
+ ],
+ [
+  "comparar-a-b",
+  "ciclo-janela",
+  "modelos:compare",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "comparar"
+  }
+ ],
+ [
+  "comparar-empate",
+  "ciclo-janela",
+  "modelos:compare",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "comparar-empate"
+  }
+ ],
+ [
+  "linha-do-tempo-dos-modelos",
+  "ciclo-janela",
+  "modelos:timeline",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "linha"
+  }
+ ],
+ [
+  "exportar-gguf",
+  "ciclo-janela",
+  "modelos:export",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "exportar",
+   "KALANGO_TRAIN_CAPTURA_MEU": "1"
+  }
+ ],
+ [
+  "exportar-llama-quantize-ausente",
+  "ciclo-janela",
+  "modelos:export",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "exportar-sem",
+   "KALANGO_TRAIN_CAPTURA_MEU": "1"
+  }
+ ],
+ [
+  "exportar-arquivo-grande",
+  "ciclo-janela",
+  "modelos:export",
+  "clicar:exportar-F32;espera:0.5;afastar",
+  {
+   "KALANGO_TRAIN_CENA": "exportar",
+   "KALANGO_TRAIN_CAPTURA_MEU": "1"
+  }
+ ],
+ [
+  "exportar-concluido",
+  "ciclo-janela",
+  "modelos:export",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "exportar",
+   "KALANGO_TRAIN_CAPTURA_EXPORTADO": "1120000000",
+   "KALANGO_TRAIN_CAPTURA_MEU": "1"
+  }
+ ],
+ [
+  "avaliacoes",
+  "ciclo-janela",
+  "avaliacoes:evals",
+  "",
+  {}
+ ],
+ [
+  "avaliacoes-rodando",
+  "ciclo-janela",
+  "avaliacoes:evals",
+  "clicar:avaliacoes-seguranca;espera:0.5;afastar",
+  {
+   "KALANGO_TRAIN_CAPTURA_VIVO": "avaliacao:candidato-7c41e09ab2d5:61:99"
+  }
+ ],
+ [
+  "avaliacoes-falha-em-caso-nunca",
+  "ciclo-janela",
+  "avaliacoes:evals",
+  "clicar:avaliacoes-seguranca;espera:0.5;afastar",
+  {}
+ ],
+ [
+  "compor-sft-com-lora",
+  "ciclo-janela",
+  "treino:compose",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "compor",
+   "KALANGO_TRAIN_CAPTURA_TIPO": "sft_lora",
+   "KALANGO_TRAIN_CAPTURA_MEU": "1"
+  }
+ ],
+ [
+  "compor-dpo",
+  "ciclo-janela",
+  "treino:compose",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "compor",
+   "KALANGO_TRAIN_CAPTURA_TIPO": "dpo",
+   "KALANGO_TRAIN_CAPTURA_MEU": "1"
+  }
+ ],
+ [
+  "compor-dpo-yaml",
+  "ciclo-janela",
+  "treino:compose",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "compor",
+   "KALANGO_TRAIN_CAPTURA_TIPO": "dpo",
+   "KALANGO_TRAIN_CAPTURA_COMPOR": "yaml",
+   "KALANGO_TRAIN_CAPTURA_MEU": "1"
+  }
+ ],
+ [
+  "compor-sft-completo-vram-acima-do-teto",
+  "ciclo-janela",
+  "treino:compose",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "compor",
+   "KALANGO_TRAIN_CAPTURA_TIPO": "sft",
+   "KALANGO_TRAIN_CAPTURA_VRAM_USADA": "18000",
+   "KALANGO_TRAIN_CAPTURA_MEU": "1"
+  }
+ ],
+ [
+  "compor-grpo",
+  "ciclo-janela",
+  "treino:compose",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "compor",
+   "KALANGO_TRAIN_CAPTURA_TIPO": "grpo",
+   "KALANGO_TRAIN_CAPTURA_MEU": "1"
+  }
+ ],
+ [
+  "compor-embedding",
+  "ciclo-janela",
+  "treino:compose",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "compor",
+   "KALANGO_TRAIN_CAPTURA_TIPO": "embedding",
+   "KALANGO_TRAIN_CAPTURA_MEU": "1"
+  }
+ ],
+ [
+  "compor-vlm-sft",
+  "ciclo-janela",
+  "treino:compose",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "compor",
+   "KALANGO_TRAIN_CAPTURA_TIPO": "vlm_sft",
+   "KALANGO_TRAIN_CAPTURA_MEU": "1"
+  }
+ ],
+ [
+  "compor-moe-sft-so-configuracao",
+  "ciclo-janela",
+  "treino:compose",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "compor",
+   "KALANGO_TRAIN_CAPTURA_TIPO": "moe_sft",
+   "KALANGO_TRAIN_CAPTURA_MEU": "1"
+  }
+ ],
+ [
+  "compor-kto-chave-desconhecida",
+  "ciclo-janela",
+  "treino:compose",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "compor",
+   "KALANGO_TRAIN_CAPTURA_TIPO": "kto",
+   "KALANGO_TRAIN_CAPTURA_EXTRA": "learnin_rate: 2e-6",
+   "KALANGO_TRAIN_CAPTURA_COMPOR": "avancado",
+   "KALANGO_TRAIN_CAPTURA_MEU": "1"
+  }
+ ],
+ [
+  "compor-qat",
+  "ciclo-janela",
+  "treino:compose",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "compor",
+   "KALANGO_TRAIN_CAPTURA_TIPO": "qat",
+   "KALANGO_TRAIN_CAPTURA_MEU": "1"
+  }
+ ],
+ [
+  "consentimento-de-treino",
+  "ciclo-janela",
+  "treino:compose",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "compor",
+   "KALANGO_TRAIN_CAPTURA_TIPO": "dpo",
+   "KALANGO_TRAIN_CAPTURA_COMPOR": "revisar",
+   "KALANGO_TRAIN_CAPTURA_MEU": "1"
+  }
+ ],
+ [
+  "consentimento-licenca-pendente",
+  "ciclo-janela",
+  "treino:compose",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "compor-licenca",
+   "KALANGO_TRAIN_CAPTURA_TIPO": "dpo",
+   "KALANGO_TRAIN_CAPTURA_MEU": "1",
+   "KALANGO_TRAIN_CAPTURA_COMPOR": "revisar"
+  }
+ ],
+ [
+  "recompensas",
+  "ciclo-janela",
+  "treino:rewards",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "recompensas"
+  }
+ ],
+ [
+  "recompensas-codigo-nao-revisado",
+  "ciclo-janela",
+  "treino:rewards",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "recompensas-mudou"
+  }
+ ],
+ [
+  "trabalhos",
+  "ciclo-janela",
+  "treino:jobs",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "trabalhos",
+   "KALANGO_TRAIN_CAPTURA_FILA": "aprov-neg-v1",
+   "KALANGO_TRAIN_CAPTURA_MEU": "1"
+  }
+ ],
+ [
+  "execucao",
+  "ciclo-janela",
+  "treino:run",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "execucao",
+   "KALANGO_TRAIN_CAPTURA_MEU": "1"
+  }
+ ],
+ [
+  "execucao-falha-com-causa-provavel",
+  "ciclo-janela",
+  "treino:run",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "execucao-falhou"
+  }
+ ],
+ [
+  "execucao-sem-dados-ainda",
+  "ciclo-janela",
+  "treino:run",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "execucao-inicio",
+   "KALANGO_TRAIN_CAPTURA_MEU": "1"
+  }
+ ],
+ [
+  "execucao-retomada",
+  "ciclo-janela",
+  "treino:run",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "execucao-retomada",
+   "KALANGO_TRAIN_CAPTURA_MEU": "1"
+  }
+ ],
+ [
+  "execucao-cedendo-a-gpu",
+  "ciclo-janela",
+  "treino:run",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "execucao-pausada"
+  }
+ ],
+ [
+  "backends-remotos",
+  "ciclo-janela",
+  "treino:remote",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": ""
+  }
+ ],
+ [
+  "backends-sem-conta",
+  "ciclo-janela",
+  "treino:remote",
+  "",
+  {
+   "KALANGO_TRAIN_CENA": "compor",
+   "KALANGO_TRAIN_CAPTURA_REMOTO": "slurm",
+   "KALANGO_TRAIN_CAPTURA_MEU": "1"
+  }
+ ],
+ [
+  "modelos-so-o-modelo-de-fabrica",
+  "vazio",
+  "modelos:models",
+  "",
+  {}
+ ],
+ [
+  "compor-sem-conjunto-exportado",
+  "vazio",
+  "treino:compose",
+  "",
+  {}
+ ],
+ [
+  "dialogo-cessao-da-gpu",
+  "ciclo-janela",
+  "treino:run",
+  "clicar:execucao-pausar;espera:0.5;afastar",
+  {
+   "KALANGO_TRAIN_CENA": "execucao",
+   "KALANGO_TRAIN_CAPTURA_MEU": "1"
+  }
+ ],
+ [
+  "dialogo-dar-uma-pontuacao",
+  "rastro-detalhe-pontuar",
+  "rastro:9c1f3a7b5d0e4c8f9a2b6d1e0f73e204",
+  "clicar:dar-pontuacao;espera:0.5;afastar",
+  {}
+ ],
+ [
+  "dialogo-nova-pontuacao",
+  "pontuacoes",
+  "pontuacoes",
+  "clicar:nova-pontuacao;espera:0.5;afastar",
+  {}
+ ],
+ [
+  "dialogo-nova-versao",
+  "prompts",
+  "dados:prompts",
+  "clicar:nova-versao;espera:0.5;afastar",
+  {}
+ ]
+]

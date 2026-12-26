@@ -1,0 +1,405 @@
+{
+ "variants": {
+  "configuracoes-estreito-480": {
+   "frame": "Train · Configurações · estreito (480 px)",
+   "frame_id": 542901,
+   "node_id": 542901,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "configuracoes-largo": {
+   "frame": "Train · Configurações · largo",
+   "frame_id": 541586,
+   "node_id": 541686,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "configuracoes-largo-claro": {
+   "frame": "Train · Configurações · largo · claro",
+   "frame_id": 557801,
+   "node_id": 557901,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "conjuntos-contaminacao-estreito-480": {
+   "frame": "Train · Conjuntos · contaminação · estreito (480 px)",
+   "frame_id": 530050,
+   "node_id": 530050,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "conjuntos-contaminacao-estreito-480-claro": {
+   "frame": "Train · Conjuntos · contaminação · estreito (480 px) · claro",
+   "frame_id": 555314,
+   "node_id": 555314,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "conjuntos-contaminacao-largo": {
+   "frame": "Train · Conjuntos · contaminação · largo",
+   "frame_id": 528470,
+   "node_id": 528570,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "conjuntos-contaminacao-largo-claro": {
+   "frame": "Train · Conjuntos · contaminação · largo · claro",
+   "frame_id": 554906,
+   "node_id": 555006,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "conjuntos-vazio-estreito-480": {
+   "frame": "Train · Conjuntos · vazio · estreito (480 px)",
+   "frame_id": 530240,
+   "node_id": 530240,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "conjuntos-vazio-largo": {
+   "frame": "Train · Conjuntos · vazio · largo",
+   "frame_id": 528884,
+   "node_id": 528984,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "consentimentos-vazia-estreito-480": {
+   "frame": "Train · Consentimentos · vazia · estreito (480 px)",
+   "frame_id": 518081,
+   "node_id": 518081,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "consentimentos-vazia-largo": {
+   "frame": "Train · Consentimentos · vazia · largo",
+   "frame_id": 515935,
+   "node_id": 516035,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "fila-vazia-estreito-480": {
+   "frame": "Train · Fila · vazia · estreito (480 px)",
+   "frame_id": 517348,
+   "node_id": 517348,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "fila-vazia-largo": {
+   "frame": "Train · Fila · vazia · largo",
+   "frame_id": 512960,
+   "node_id": 513060,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "geracoes-estreito-480": {
+   "frame": "Train · Gerações · estreito (480 px)",
+   "frame_id": 527521,
+   "node_id": 527521,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "geracoes-largo": {
+   "frame": "Train · Gerações · largo",
+   "frame_id": 525951,
+   "node_id": 526051,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "pontuacoes-estreito-480": {
+   "frame": "Train · Pontuações · estreito (480 px)",
+   "frame_id": 527640,
+   "node_id": 527640,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "pontuacoes-largo": {
+   "frame": "Train · Pontuações · largo",
+   "frame_id": 526405,
+   "node_id": 526505,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "primeiro-uso-coleta-desligada-estreito-480": {
+   "frame": "Train · Primeiro uso · coleta desligada · estreito (480 px)",
+   "frame_id": 559363,
+   "node_id": 559363,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "primeiro-uso-coleta-desligada-estreito-480-claro": {
+   "frame": "Train · Primeiro uso · coleta desligada · estreito (480 px) · claro",
+   "frame_id": 559708,
+   "node_id": 559708,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "primeiro-uso-coleta-desligada-largo": {
+   "frame": "Train · Primeiro uso · coleta desligada · largo",
+   "frame_id": 558946,
+   "node_id": 559046,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "primeiro-uso-coleta-desligada-largo-claro": {
+   "frame": "Train · Primeiro uso · coleta desligada · largo · claro",
+   "frame_id": 559510,
+   "node_id": 559610,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "primeiro-uso-coleta-ligada-estreito-480": {
+   "frame": "Train · Primeiro uso · coleta ligada · estreito (480 px)",
+   "frame_id": 559432,
+   "node_id": 559432,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "primeiro-uso-coleta-ligada-largo": {
+   "frame": "Train · Primeiro uso · coleta ligada · largo",
+   "frame_id": 559150,
+   "node_id": 559250,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "prompts-estreito-480": {
+   "frame": "Train · Prompts · estreito (480 px)",
+   "frame_id": 527591,
+   "node_id": 527591,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "prompts-largo": {
+   "frame": "Train · Prompts · largo",
+   "frame_id": 526196,
+   "node_id": 526296,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "rastro-bruto-limpo-estreito-480": {
+   "frame": "Train · Rastro · bruto × limpo · estreito (480 px)",
+   "frame_id": 527350,
+   "node_id": 527350,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "rastro-bruto-limpo-largo": {
+   "frame": "Train · Rastro · bruto × limpo · largo",
+   "frame_id": 525386,
+   "node_id": 525486,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "rastro-conteudo-grande-estreito-480": {
+   "frame": "Train · Rastro · conteúdo grande · estreito (480 px)",
+   "frame_id": 527230,
+   "node_id": 527230,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "rastro-conteudo-grande-largo": {
+   "frame": "Train · Rastro · conteúdo grande · largo",
+   "frame_id": 525024,
+   "node_id": 525124,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "rastro-detalhe-estreito-480": {
+   "frame": "Train · Rastro · detalhe · estreito (480 px)",
+   "frame_id": 526994,
+   "node_id": 526994,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "rastro-detalhe-estreito-480-claro": {
+   "frame": "Train · Rastro · detalhe · estreito (480 px) · claro",
+   "frame_id": 554360,
+   "node_id": 554360,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "rastro-detalhe-largo": {
+   "frame": "Train · Rastro · detalhe · largo",
+   "frame_id": 524304,
+   "node_id": 524404,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "rastro-detalhe-largo-claro": {
+   "frame": "Train · Rastro · detalhe · largo · claro",
+   "frame_id": 554009,
+   "node_id": 554109,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "rastro-em-andamento-estreito-480": {
+   "frame": "Train · Rastro · em andamento · estreito (480 px)",
+   "frame_id": 527109,
+   "node_id": 527109,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "rastro-em-andamento-largo": {
+   "frame": "Train · Rastro · em andamento · largo",
+   "frame_id": 524661,
+   "node_id": 524761,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "rastros-carregando-estreito-480": {
+   "frame": "Train · Rastros · carregando · estreito (480 px)",
+   "frame_id": 526793,
+   "node_id": 526793,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "rastros-carregando-largo": {
+   "frame": "Train · Rastros · carregando · largo",
+   "frame_id": 523621,
+   "node_id": 523721,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "rastros-estreito-480": {
+   "frame": "Train · Rastros · estreito (480 px)",
+   "frame_id": 526622,
+   "node_id": 526622,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "rastros-filtro-sem-resultado-estreito-480": {
+   "frame": "Train · Rastros · filtro sem resultado · estreito (480 px)",
+   "frame_id": 526749,
+   "node_id": 526749,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "rastros-filtro-sem-resultado-largo": {
+   "frame": "Train · Rastros · filtro sem resultado · largo",
+   "frame_id": 523405,
+   "node_id": 523505,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "rastros-ingestao-atrasada-estreito-480": {
+   "frame": "Train · Rastros · ingestão atrasada · estreito (480 px)",
+   "frame_id": 526858,
+   "node_id": 526858,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "rastros-ingestao-atrasada-largo": {
+   "frame": "Train · Rastros · ingestão atrasada · largo",
+   "frame_id": 523858,
+   "node_id": 523958,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "rastros-largo": {
+   "frame": "Train · Rastros · largo",
+   "frame_id": 522968,
+   "node_id": 523068,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "rastros-largo-claro": {
+   "frame": "Train · Rastros · largo · claro",
+   "frame_id": 554475,
+   "node_id": 554575,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "regras-de-coleta-estreito-480": {
+   "frame": "Train · Regras de coleta · estreito (480 px)",
+   "frame_id": 518110,
+   "node_id": 518110,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "regras-de-coleta-largo": {
+   "frame": "Train · Regras de coleta · largo",
+   "frame_id": 516099,
+   "node_id": 516199,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "sessoes-estreito-480": {
+   "frame": "Train · Sessões · estreito (480 px)",
+   "frame_id": 527463,
+   "node_id": 527463,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "sessoes-largo": {
+   "frame": "Train · Sessões · largo",
+   "frame_id": 525741,
+   "node_id": 525841,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "visao-geral-estreito-480": {
+   "frame": "Train · Visão geral · estreito (480 px)",
+   "frame_id": 510990,
+   "node_id": 510990,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "visao-geral-estreito-480-claro": {
+   "frame": "Train · Visão geral · estreito (480 px) · claro",
+   "frame_id": 550470,
+   "node_id": 550470,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "visao-geral-gpu-ocupada-largo": {
+   "frame": "Train · Visão geral · GPU ocupada · largo",
+   "frame_id": 510391,
+   "node_id": 510491,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "visao-geral-ingestao-parada-estreito-480": {
+   "frame": "Train · Visão geral · ingestão parada · estreito (480 px)",
+   "frame_id": 511169,
+   "node_id": 511169,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "visao-geral-ingestao-parada-largo": {
+   "frame": "Train · Visão geral · ingestão parada · largo",
+   "frame_id": 510619,
+   "node_id": 510719,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "visao-geral-largo": {
+   "frame": "Train · Visão geral · largo",
+   "frame_id": 509942,
+   "node_id": 510042,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "visao-geral-largo-claro": {
+   "frame": "Train · Visão geral · largo · claro",
+   "frame_id": 550257,
+   "node_id": 550357,
+   "w": 1640.0,
+   "h": 930.0
+  },
+  "visao-geral-primeiro-uso-estreito-480": {
+   "frame": "Train · Visão geral · primeiro uso · estreito (480 px)",
+   "frame_id": 511074,
+   "node_id": 511074,
+   "w": 480.0,
+   "h": 860.0
+  },
+  "visao-geral-primeiro-uso-largo": {
+   "frame": "Train · Visão geral · primeiro uso · largo",
+   "frame_id": 510161,
+   "node_id": 510261,
+   "w": 1640.0,
+   "h": 930.0
+  }
+ },
+ "figcraft_sha256": "435300bb17058d4d4a4a910f2e8020840da6b1b1b50b8f2f06ca72491d44574d",
+ "scale": 1
+}

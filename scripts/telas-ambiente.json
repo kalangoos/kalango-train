@@ -1,0 +1,18 @@
+[
+ ["ambiente-nao-instalado", "vazio", "ajustes:ambiente", "", {"KALANGO_TRAIN_CAPTURA_AMBIENTE": "nao-instalado"}],
+ ["ambiente-conferindo", "vazio", "ajustes:ambiente", "", {"KALANGO_TRAIN_CAPTURA_AMBIENTE": "conferindo"}],
+ ["ambiente-instalando", "vazio", "ajustes:ambiente", "", {"KALANGO_TRAIN_CAPTURA_AMBIENTE": "instalando"}],
+ ["ambiente-falha-de-hash", "vazio", "ajustes:ambiente", "", {"KALANGO_TRAIN_CAPTURA_AMBIENTE": "falha-de-hash"}],
+ ["ambiente-sem-espaco", "vazio", "ajustes:ambiente", "", {"KALANGO_TRAIN_CAPTURA_AMBIENTE": "sem-espaco"}],
+ ["ambiente-sem-rede", "vazio", "ajustes:ambiente", "", {"KALANGO_TRAIN_CAPTURA_AMBIENTE": "sem-rede"}],
+ ["ambiente-cancelado", "vazio", "ajustes:ambiente", "", {"KALANGO_TRAIN_CAPTURA_AMBIENTE": "cancelado"}],
+ ["ambiente-servidor-recusou", "vazio", "ajustes:ambiente", "", {"KALANGO_TRAIN_CAPTURA_AMBIENTE": "servidor-recusou"}],
+ ["ambiente-nao-treinou", "vazio", "ajustes:ambiente", "", {"KALANGO_TRAIN_CAPTURA_AMBIENTE": "nao-treinou"}],
+ ["ambiente-reparar", "vazio", "ajustes:ambiente", "", {"KALANGO_TRAIN_CAPTURA_AMBIENTE": "reparar"}],
+ ["ambiente-indisponivel", "vazio", "ajustes:ambiente", "", {"KALANGO_TRAIN_CAPTURA_AMBIENTE": "indisponivel"}],
+ ["ambiente-pronto", "vazio", "ajustes:ambiente", "", {"KALANGO_TRAIN_CAPTURA_AMBIENTE": "pronto"}],
+ ["dialogo-remover", "vazio", "ajustes:ambiente", "clicar:ambiente-remover;espera:1;afastar", {"KALANGO_TRAIN_CAPTURA_AMBIENTE": "pronto"}],
+ ["dialogo-licencas", "vazio", "ajustes:ambiente", "clicar:ambiente-licencas;espera:1;afastar", {"KALANGO_TRAIN_CAPTURA_AMBIENTE": "nao-instalado"}],
+ ["dialogo-termos", "vazio", "ajustes:ambiente", "clicar:ambiente-termos;espera:1;afastar", {"KALANGO_TRAIN_CAPTURA_AMBIENTE": "nao-instalado"}],
+ ["ambiente-ficou", "vazio", "ajustes:ambiente", "", {"KALANGO_TRAIN_CAPTURA_AMBIENTE": "ficou"}]
+]

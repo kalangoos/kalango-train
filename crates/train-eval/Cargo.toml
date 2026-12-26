@@ -1,0 +1,37 @@
+[package]
+name = "train-eval"
+description = "Avaliação do Kalango Train: suítes sintéticas de chamada de ferramenta (métricas exatas), cliente do llama-server e o juiz/professor de fronteira"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+sha2 = "0.10"
+train-core.workspace = true
+train-store.workspace = true
+train-curate.workspace = true
+train-ingest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+libc.workspace = true
+ureq = { version = "2", default-features = false, features = ["tls", "json"] }
+
+[features]
+# `CloudSafeModel::fixed_text`, for the live judge tests' fixed answers; only this crate's own tests turn it on (the
+# dev-dependency on itself below), never a production build.
+test-judge = []
+
+[dev-dependencies]
+train-eval = { path = ".", features = ["test-judge"] }
+train-core = { workspace = true, features = ["test-person"] }
+tempfile = "3"
+libtest-mimic = "0.8"
+
+[[test]]
+name = "frontier_live"
+harness = false
+
+[lints]
+workspace = true

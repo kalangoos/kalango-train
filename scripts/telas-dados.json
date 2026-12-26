@@ -1,0 +1,22 @@
+[
+ ["fila-de-aprovacao", "fila", "dados:fila", "", {}],
+ ["fila-de-aprovacao-revisao", "fila", "dados:fila", "espera:1;clicar:queue-item[0];espera:0.6;afastar", {}],
+ ["fila-conteudo-de-fora", "fila", "dados:fila", "espera:1;clicar:queue-item[6];espera:0.6;afastar", {}],
+ ["fila-falha-da-limpeza", "fila-falha", "dados:fila", "espera:1;clicar:queue-item[0];espera:0.6;afastar", {}],
+ ["fila-carregando", "fila", "dados:fila", "", {"KALANGO_TRAIN_CAPTURA_CURADORIA": "carregando"}],
+ ["fila-aprovar-em-lote", "fila", "dados:fila", "", {"KALANGO_TRAIN_CAPTURA_CURADORIA": "lote"}],
+ ["fila-aprovado", "fila-aprovado", "dados:fila", "", {"KALANGO_TRAIN_CAPTURA_CURADORIA": "aprovado"}],
+ ["consentimentos-auditoria", "ciclo-janela-laboratorio", "dados:consentimentos", "", {"KALANGO_TRAIN_CENA": "execucao"}],
+ ["regras-conteudo-de-fora", "dados", "dados:regras", "clicar:rules-source-3;espera:0.6;afastar", {}],
+ ["dialogo-excluir-conjunto", "contaminacao", "dados:conjuntos", "espera:1;clicar:ds-item[0];espera:0.6;clicar:dataset-tab-versions;espera:0.6;clicar:dataset-delete;espera:0.6;afastar", {}],
+ ["laboratorio-de-treino", "ciclo-janela-laboratorio", "treino:lab", "", {"KALANGO_TRAIN_CENA": "execucao", "KALANGO_TRAIN_CAPTURA_MEU": "1"}],
+ ["consentimento-registrado", "ciclo-janela", "treino:compose", "", {"KALANGO_TRAIN_CENA": "compor", "KALANGO_TRAIN_CAPTURA_TIPO": "dpo", "KALANGO_TRAIN_CAPTURA_COMPOR": "registrado", "KALANGO_TRAIN_CAPTURA_MEU": "1"}],
+ ["visao-geral-gpu-ocupada", "visao-atrasada", "visao", "", {"KALANGO_TRAIN_CAPTURA_FILA": "aprov-neg-v1"}],
+ ["compor-sem-ambiente", "ciclo-janela", "treino:compose", "", {"KALANGO_TRAIN_CENA": "compor", "KALANGO_TRAIN_CAPTURA_AMBIENTE": "nao-instalado", "KALANGO_TRAIN_CAPTURA_MEU": "1"}],
+ ["compor-treino-indisponivel", "ciclo-janela", "treino:compose", "", {"KALANGO_TRAIN_CENA": "compor", "KALANGO_TRAIN_CAPTURA_AMBIENTE": "indisponivel", "KALANGO_TRAIN_CAPTURA_MEU": "1"}],
+ ["trabalhos-interrompido", "ciclo-janela", "treino:jobs", "", {"KALANGO_TRAIN_CENA": "execucao-interrompida", "KALANGO_TRAIN_CAPTURA_MEU": "1"}],
+ ["trabalhos-sem-memoria", "ciclo-janela", "treino:jobs", "", {"KALANGO_TRAIN_CENA": "execucao-sem-memoria", "KALANGO_TRAIN_CAPTURA_MEU": "1"}],
+ ["modelos-caso-a-caso", "ciclo-janela", "modelos:models", "clicar:registro-candidato-7c41e09ab2d5;espera:0.5;afastar", {"KALANGO_TRAIN_CENA": "casos-lado-a-lado"}],
+ ["avaliacoes-caso-a-caso", "ciclo-janela", "avaliacoes:evals", "clicar:avaliacoes-seguranca;espera:0.5;afastar", {"KALANGO_TRAIN_CENA": "casos-lado-a-lado"}],
+ ["consentimento-retomar", "ciclo-janela", "treino:jobs", "clicar:trabalho-retomar;espera:2;afastar", {"KALANGO_TRAIN_CENA": "consentimento-retomar", "KALANGO_TRAIN_CAPTURA_MEU": "1"}]
+]

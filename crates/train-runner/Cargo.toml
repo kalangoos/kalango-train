@@ -1,0 +1,23 @@
+[package]
+name = "train-runner"
+description = "Execução do Kalango Train: compõe o trabalho do liquid-finetune, pede o consentimento, dimensiona o lote pela GPU livre e roda o treino como processo filho"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+train-core.workspace = true
+serde.workspace = true
+serde_json = { workspace = true, features = ["raw_value"] }
+thiserror.workspace = true
+libc.workspace = true
+landlock = "0.4"
+sha2 = "0.10"
+
+[dev-dependencies]
+train-core = { workspace = true, features = ["test-person"] }
+tempfile = "3"
+
+[lints]
+workspace = true

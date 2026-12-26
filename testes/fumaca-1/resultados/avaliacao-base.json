@@ -1,0 +1,281 @@
+{
+  "summary": {
+    "model": "LiquidAI/LFM3-1.7B",
+    "examples": 10,
+    "decoding": "greedy, max_new_tokens=256, enable_thinking=False, bf16",
+    "called": 10,
+    "name_ok": 10,
+    "args_valid": 10,
+    "name_and_args_valid": 10,
+    "args_exact": 0,
+    "seconds": 12.8,
+    "peak_vram_gib": 3.26
+  },
+  "results": [
+    {
+      "user": "Pode planejar um fluxo para preparar viagem? Os passos são sincronizar os arquivos, baixar os mapas para usar sem internet e ativar o modo economia de energia.",
+      "expected": {
+        "name": "fluxos__planejar",
+        "arguments": {
+          "nome": "Preparar viagem",
+          "passos": [
+            "Sincronizar os arquivos",
+            "Baixar os mapas para usar sem internet",
+            "Ativar o modo economia de energia"
+          ]
+        }
+      },
+      "got": {
+        "name": "fluxos__planejar",
+        "arguments": {
+          "nome": "Preparar Viagem",
+          "passos": [
+            "sincronizar os arquivos",
+            "baixar os mapas para usar sem internet",
+            "ativar o modo economia de energia"
+          ]
+        }
+      },
+      "called": true,
+      "name_ok": true,
+      "args_valid": true,
+      "args_exact": false,
+      "output": "<tool_call>\n<function=fluxos__planejar>\n<parameter=nome>\nPreparar Viagem\n</parameter>\n<parameter=passos>\n[\"sincronizar os arquivos\", \"baixar os mapas para usar sem internet\", \"ativar o modo economia de energia\"]\n</parameter>\n</function>\n</tool_call>"
+    },
+    {
+      "user": "Preciso de um fluxo novo, \"Estudar matemática\", com estes passos: abrir a Calculadora, abrir a lista de exercícios em PDF e iniciar um cronômetro de 45 minutos.",
+      "expected": {
+        "name": "fluxos__planejar",
+        "arguments": {
+          "nome": "Estudar matemática",
+          "passos": [
+            "Abrir a Calculadora",
+            "Abrir a lista de exercícios em PDF",
+            "Iniciar um cronômetro de 45 minutos"
+          ]
+        }
+      },
+      "got": {
+        "name": "fluxos__planejar",
+        "arguments": {
+          "nome": "Estudar matemática",
+          "passos": [
+            "abrir a Calculadora",
+            "abrir a lista de exercícios em PDF",
+            "iniciar um cronômetro de 45 minutos"
+          ]
+        }
+      },
+      "called": true,
+      "name_ok": true,
+      "args_valid": true,
+      "args_exact": false,
+      "output": "<tool_call>\n<function=fluxos__planejar>\n<parameter=nome>\nEstudar matemática\n</parameter>\n<parameter=passos>\n[\"abrir a Calculadora\", \"abrir a lista de exercícios em PDF\", \"iniciar um cronômetro de 45 minutos\"]\n</parameter>\n</function>\n</tool_call>"
+    },
+    {
+      "user": "Faz um fluxo que vai abrir o tocador de música, tocar a playlist Concentração e ajustar o volume para 30%. Chama ele de Música para trabalhar.",
+      "expected": {
+        "name": "fluxos__planejar",
+        "arguments": {
+          "nome": "Música para trabalhar",
+          "passos": [
+            "Abrir o tocador de música",
+            "Tocar a playlist Concentração",
+            "Ajustar o volume para 30%"
+          ]
+        }
+      },
+      "got": {
+        "name": "fluxos__planejar",
+        "arguments": {
+          "nome": "Música",
+          "passos": [
+            "apps__abrir",
+            "tocar_playlist",
+            "ajustar_volume"
+          ]
+        }
+      },
+      "called": true,
+      "name_ok": true,
+      "args_valid": true,
+      "args_exact": false,
+      "output": "<tool_call>\n<function=fluxos__planejar>\n<parameter=nome>\nMúsica\n</parameter>\n<parameter=passos>\n[\"apps__abrir\", \"tocar_playlist\", \"ajustar_volume\"]\n</parameter>\n</function>\n</tool_call>"
+    },
+    {
+      "user": "Cria um fluxo chamado \"Organizar imagens\": listar os arquivos da pasta Imagens, criar uma pasta para cada mês e mover cada foto para a pasta do mês.",
+      "expected": {
+        "name": "fluxos__planejar",
+        "arguments": {
+          "nome": "Organizar imagens",
+          "passos": [
+            "Listar os arquivos da pasta Imagens",
+            "Criar uma pasta para cada mês",
+            "Mover cada foto para a pasta do mês"
+          ]
+        }
+      },
+      "got": {
+        "name": "fluxos__planejar",
+        "arguments": {
+          "nome": "Organizar imagens",
+          "passos": [
+            "Listar os arquivos da pasta Imagens",
+            "Criar uma pasta para cada mês",
+            "Mover cada foto para a pasta correspondente ao seu mês"
+          ]
+        }
+      },
+      "called": true,
+      "name_ok": true,
+      "args_valid": true,
+      "args_exact": false,
+      "output": "<tool_call>\n<function=fluxos__planejar>\n<parameter=nome>\nOrganizar imagens\n</parameter>\n<parameter=passos>\n[\"Listar os arquivos da pasta Imagens\", \"Criar uma pasta para cada mês\", \"Mover cada foto para a pasta correspondente ao seu mês\"]\n</parameter>\n</function>\n</tool_call>"
+    },
+    {
+      "user": "Quero um fluxo de preparar transmissão que faça isto: testar o microfone e a câmera, abrir o estúdio de transmissão e ativar o modo não perturbe.",
+      "expected": {
+        "name": "fluxos__planejar",
+        "arguments": {
+          "nome": "Preparar transmissão",
+          "passos": [
+            "Testar o microfone e a câmera",
+            "Abrir o estúdio de transmissão",
+            "Ativar o modo não perturbe"
+          ]
+        }
+      },
+      "got": {
+        "name": "fluxos__planejar",
+        "arguments": {
+          "nome": "Preparar Transmissão",
+          "passos": [
+            "testar o microfone",
+            "testar a câmera",
+            "abrir o estúdio de transmissão",
+            "ativar o modo não perturbe"
+          ]
+        }
+      },
+      "called": true,
+      "name_ok": true,
+      "args_valid": true,
+      "args_exact": false,
+      "output": "<tool_call>\n<function=fluxos__planejar>\n<parameter=nome>\nPreparar Transmissão\n</parameter>\n<parameter=passos>\n[\"testar o microfone\", \"testar a câmera\", \"abrir o estúdio de transmissão\", \"ativar o modo não perturbe\"]\n</parameter>\n</function>\n</tool_call>"
+    },
+    {
+      "user": "Monta pra mim um fluxo \"Noite tranquila\". Primeiro ligar o modo noturno da tela, depois diminuir o volume para 20% e por fim tocar sons de chuva.",
+      "expected": {
+        "name": "fluxos__planejar",
+        "arguments": {
+          "nome": "Noite tranquila",
+          "passos": [
+            "Ligar o modo noturno da tela",
+            "Diminuir o volume para 20%",
+            "Tocar sons de chuva"
+          ]
+        }
+      },
+      "got": {
+        "name": "fluxos__planejar",
+        "arguments": {
+          "nome": "Noite tranquila",
+          "passos": [
+            "ligar o modo noturno da tela",
+            "diminuir o volume para 20%",
+            "tocar sons de chuva"
+          ]
+        }
+      },
+      "called": true,
+      "name_ok": true,
+      "args_valid": true,
+      "args_exact": false,
+      "output": "<tool_call>\n<function=fluxos__planejar>\n<parameter=nome>\nNoite tranquila\n</parameter>\n<parameter=passos>\n[\"ligar o modo noturno da tela\", \"diminuir o volume para 20%\", \"tocar sons de chuva\"]\n</parameter>\n</function>\n</tool_call>"
+    },
+    {
+      "user": "Abre o gravador de áudio, por favor.",
+      "expected": {
+        "name": "apps__abrir",
+        "arguments": {
+          "nome": "Gravador de áudio"
+        }
+      },
+      "got": {
+        "name": "apps__abrir",
+        "arguments": {
+          "nome": "gravador de áudio"
+        }
+      },
+      "called": true,
+      "name_ok": true,
+      "args_valid": true,
+      "args_exact": false,
+      "output": "<tool_call>\n<function=apps__abrir>\n<parameter=nome>\ngravador de áudio\n</parameter>\n</function>\n</tool_call>"
+    },
+    {
+      "user": "Pode abrir o leitor de livros?",
+      "expected": {
+        "name": "apps__abrir",
+        "arguments": {
+          "nome": "Leitor de livros"
+        }
+      },
+      "got": {
+        "name": "apps__abrir",
+        "arguments": {
+          "nome": "leitor de livros"
+        }
+      },
+      "called": true,
+      "name_ok": true,
+      "args_valid": true,
+      "args_exact": false,
+      "output": "<tool_call>\n<function=apps__abrir>\n<parameter=nome>\nleitor de livros\n</parameter>\n</function>\n</tool_call>"
+    },
+    {
+      "user": "Me lembra de comprar pão hoje às 18h.",
+      "expected": {
+        "name": "lembretes__criar",
+        "arguments": {
+          "texto": "Comprar pão",
+          "quando": "hoje às 18h"
+        }
+      },
+      "got": {
+        "name": "lembretes__criar",
+        "arguments": {
+          "texto": "Comprar pão",
+          "quando": "Hoje às 18h"
+        }
+      },
+      "called": true,
+      "name_ok": true,
+      "args_valid": true,
+      "args_exact": false,
+      "output": "<tool_call>\n<function=lembretes__criar>\n<parameter=texto>\nComprar pão\n</parameter>\n<parameter=quando>\nHoje às 18h\n</parameter>\n</function>\n</tool_call>"
+    },
+    {
+      "user": "Cria um lembrete para trocar a água do filtro na segunda.",
+      "expected": {
+        "name": "lembretes__criar",
+        "arguments": {
+          "texto": "Trocar a água do filtro",
+          "quando": "segunda-feira"
+        }
+      },
+      "got": {
+        "name": "lembretes__criar",
+        "arguments": {
+          "texto": "Trocar a água do filtro",
+          "quando": "segunda"
+        }
+      },
+      "called": true,
+      "name_ok": true,
+      "args_valid": true,
+      "args_exact": false,
+      "output": "<tool_call>\n<function=lembretes__criar>\n<parameter=texto>\nTrocar a água do filtro\n</parameter>\n<parameter=quando>\nsegunda\n</parameter>\n</function>\n</tool_call>"
+    }
+  ]
+}

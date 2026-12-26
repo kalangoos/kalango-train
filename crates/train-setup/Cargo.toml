@@ -1,0 +1,28 @@
+[package]
+name = "train-setup"
+description = "Instala, confere, repara e remove o ambiente de treino: baixa o que o manifesto fixa, por SHA-256"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+train-core.workspace = true
+train-runner.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+libc.workspace = true
+landlock = "0.4"
+sha2 = "0.10"
+flate2 = "1"
+tar = { version = "0.4", default-features = false }
+ureq = { version = "2", default-features = false, features = ["tls"] }
+zip = { version = "8", default-features = false, features = ["deflate-flate2"] }
+
+[dev-dependencies]
+train-core = { workspace = true, features = ["test-person"] }
+tempfile = "3"
+
+[lints]
+workspace = true

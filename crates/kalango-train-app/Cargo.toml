@@ -1,0 +1,45 @@
+[package]
+name = "kalango-train-app"
+description = "Kalango Train: a janela (GTK4) do explorador de rastros, da visão geral e dos ajustes de coleta"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "kalango-train-app"
+path = "src/main.rs"
+
+[dependencies]
+async-channel = "2.5.0"
+gtk = { package = "gtk4", version = "0.9", features = ["v4_14"] }
+libc.workspace = true
+# the store's own SQLite (same version and build): only for the window's few extra read-only queries
+rusqlite.workspace = true
+serde_json.workspace = true
+train-core = { workspace = true, features = ["person-ui"] }
+train-curate.workspace = true
+train-eval.workspace = true
+train-export.workspace = true
+train-ingest.workspace = true
+train-runner.workspace = true
+train-setup.workspace = true
+train-store.workspace = true
+serde.workspace = true
+sha2 = "0.10"
+
+[features]
+# Capture-harness aids, never in the production binary (no default enables them): `test-geometry` writes where each
+# named widget is (KALANGO_TRAIN_GEOMETRIA_VIVA) for a script to click under Xvfb; `test-person` lets the window
+# approve with a test proof instead of asking the login password. The harness builds:
+#   cargo build -p kalango-train-app --features test-geometry,test-person --bins --examples
+test-geometry = []
+test-person = ["train-core/test-person"]
+
+[dev-dependencies]
+# invented approved items for the captures (examples/curadoria.rs); never in the app itself
+train-core = { workspace = true, features = ["test-person"] }
+tempfile = "3"
+
+[lints]
+workspace = true

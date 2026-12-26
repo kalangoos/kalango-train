@@ -1,0 +1,19 @@
+[package]
+name = "train-store"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Armazém SQLite embutido do Kalango Train"
+
+[dependencies]
+train-core.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+libc.workspace = true
+sha2 = "0.10"
+
+[dev-dependencies]
+train-core = { workspace = true, features = ["test-person"] }
+tempfile = "3"

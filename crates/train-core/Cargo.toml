@@ -1,0 +1,19 @@
+[package]
+name = "train-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Tipos compartilhados do Kalango Train: ids, tempo, rastros, procedência e máquina de estados de privacidade"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+libc.workspace = true
+
+[features]
+# Who may mint a PersonApproval (see privacy.rs). Only kalango-train-app enables person-ui, only train-cli enables
+# person-cli, and test-person appears only under [dev-dependencies]: checked by a test over every Cargo.toml.
+person-ui = []
+person-cli = []
+test-person = []
