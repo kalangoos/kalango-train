@@ -644,6 +644,11 @@ fn curation_reads_datasets_queue_and_prompts_from_the_store() {
     assert_eq!((c.pending_total, c.pending_external, c.pending.len()), (2, 1, 2));
     assert!(c.pending.iter().any(|i| i.id == "item-b" && i.tainted));
     assert!(c.pending.iter().any(|i| i.id == "item-a" && !i.tainted));
+    // what is approved is the whole text: so is what the review shows
+    let long = format!("{}fim", "a".repeat(30_000));
+    Store::open(&dir).unwrap().conn().execute("UPDATE dataset_items SET input=?1, expected_output=?1 WHERE id='item-a'", [&long]).unwrap();
+    let whole = data::load_curation(&ro(&dir)).unwrap().pending.into_iter().find(|i| i.id == "item-a").unwrap();
+    assert!(whole.input == long && whole.output.as_deref() == Some(long.as_str()), "the review shows only a part");
     // the list under "Candidatos", the queue and their counts say the same, also when the turn is held back (1: a secret, 2: cut)
     for (withheld, traces, items) in [(0, 1, 2), (1, 0, 0), (2, 0, 0), (0, 1, 2)] {
         Store::open(&dir)

@@ -32,6 +32,9 @@ const KEYWORDS: &[&str] = &[
     "api-key",
     "authorization",
     "private_key",
+    "senha",
+    "pwd",
+    "passphrase",
 ];
 
 /// A marker the curation's scrubber wrote (`<SECRET_1>`, `<USER>`): already a replacement, not a value.
@@ -151,6 +154,12 @@ pub fn redact_secrets(s: &str) -> Option<(String, u32)> {
                     if lb[i..].starts_with(k.as_bytes()) {
                         // palavra-chave seguida de `:` ou `=` e um valor
                         let mut j = i + k.len();
+                        // the rest of the name (`SECRET_KEY`, `senha_db`); not after "token", which also names counts
+                        if *k != "token" && j < b.len() && matches!(b[j], b'_' | b'-') {
+                            while j < b.len() && (b[j].is_ascii_alphanumeric() || matches!(b[j], b'_' | b'-')) {
+                                j += 1;
+                            }
+                        }
                         while j < b.len() && (b[j] == b'"' || b[j] == b'\'' || b[j] == b' ') {
                             j += 1;
                         }
@@ -244,6 +253,10 @@ mod tests {
                 .ends_with("[REDACTED]\nresto")
         );
         assert_eq!(r("-----BEGIN RSA PRIVATE KEY-----\nsem fim"), "[REDACTED]");
+        for name in ["DB_SENHA", "SENHA_DB", "DB_PWD", "SECRET_KEY", "senha"] {
+            assert_eq!(r(&format!("{name}=girassol9")), format!("{name}=[REDACTED]"));
+        }
+        assert_eq!(r("token_count=123456"), "token_count=123456");
         let jwt = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abcdefghijk";
         assert_eq!(r(&format!("jwt {jwt}")), "jwt [REDACTED]");
     }

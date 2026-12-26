@@ -1140,14 +1140,14 @@ fn duplicate_similarity(reason: &str) -> Option<f64> {
     Some(tail.trim_end_matches(')').trim().parse::<f64>().unwrap_or(0.0))
 }
 
-/// The items `which` picks, as the review shows them.
+/// The items `which` picks, as the review shows them: the whole text, since what is approved is all of it.
 fn review_items(store: &Store, which: &str, order: &str, limit: usize) -> Result<Vec<PendingItem>> {
     let mut st = store
         .conn()
         .prepare(&format!(
             "SELECT i.id, d.name, d.kind, i.status, i.provenance,
                     (i.taint != 0 OR i.tainted_override != 0 OR i.provenance LIKE 'external%'),
-                    substr(i.input, 1, 20000), substr(i.expected_output, 1, 20000), i.metadata,
+                    i.input, i.expected_output, i.metadata,
                     CASE WHEN json_valid(i.metadata) THEN json_extract(i.metadata, '$.quality') END,
                     i.split, i.scrub_report, i.reject_reason, t.session_id, t.start_ns, t.model, t.tok_in + t.tok_out
              FROM dataset_items i

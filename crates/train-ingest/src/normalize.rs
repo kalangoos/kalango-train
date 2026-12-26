@@ -874,12 +874,14 @@ fn span(
                 }
             }
         }
-        if MSG_EVENTS.iter().any(|(n, _)| *n == ev.name) {
-            if let Some(pv) = ea
-                .s("kalango.provenance")
-                .and_then(|p| p.parse::<Provenance>().ok())
-            {
-                event_taint = event_taint.union(pv.taint());
+    }
+    // where a message came from is read in every event: the limit above is for what is stored, not for what protects
+    for ev in sp.events.iter().filter(|ev| MSG_EVENTS.iter().any(|(n, _)| *n == ev.name)) {
+        for kv in ev.attributes.iter().filter(|kv| kv.key == "kalango.provenance") {
+            if let Some(V::StringValue(p)) = kv.value.as_ref().and_then(|v| v.value.as_ref()) {
+                if let Ok(pv) = p.parse::<Provenance>() {
+                    event_taint = event_taint.union(pv.taint());
+                }
             }
         }
     }

@@ -223,3 +223,21 @@ fn a_label_only_tool_message_event_is_not_counted_as_stripped_content() {
     assert_eq!(n.stats.content_stripped, 1);
     assert!(!format!("{:?}", n.items).contains("texto"));
 }
+
+/// The limit of events is for what is stored: a message from outside is known as such wherever it comes.
+#[test]
+fn an_external_message_past_the_event_limit_still_marks_the_span() {
+    let cfg = NormConfig::default();
+    let mut c = chat_span(1, 2, 1, 900);
+    let event = |from: &str| {
+        let mut e = c.events.first().cloned().unwrap_or_default();
+        e.name = "gen_ai.user.message".into();
+        e.attributes = vec![kv_str("kalango.provenance", from)];
+        e
+    };
+    let mut events = vec![event("user"); cfg.max_events];
+    events.push(event("external:web"));
+    c.events = events;
+    let n = norm(&request(res("metadata"), vec![root_span(1, 50), c]));
+    assert!(n.items[1].obs.taint.contains(train_core::provenance::ExternalKind::Web), "{:?}", n.items[1].obs.taint);
+}

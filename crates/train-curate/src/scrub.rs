@@ -175,7 +175,7 @@ fn patterns() -> &'static Patterns {
             pem: r(r"-----BEGIN [A-Z ]{0,40}PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]{0,40}PRIVATE KEY-----|\z)"),
             jwt: r(r"\beyJ[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}"),
             prefixed: r(r"(?:\b(?:sk|pk|rk)-(?:proj-|ant-|or-v1-)?[A-Za-z0-9_\-]{16,}|\bhf_[A-Za-z0-9]{20,}|\bAIza[A-Za-z0-9_\-]{30,}|\b(?:AKIA|ASIA)[A-Z0-9]{16}\b|(?:sk|pk|rk)_(?:live|test)_[A-Za-z0-9]{10,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|xox[abpr]-[A-Za-z0-9\-]{10,}|glpat-[A-Za-z0-9_\-]{16,})"),
-            assign: r(r#"(?i)\b(?:password|passwd|senha|secret|token|api[_\-]?key|access[_\-]?key|private[_\-]?key|client[_\-]?secret|authorization)\b["']?\s*[:=]\s*["']?([^\s"',;}]{4,})"#),
+            assign: r(r#"([\w.\-]{1,64})["']?\s*[:=]\s*["']?([^\s"',;}]{4,})"#),
             bearer: r(r"(?i)\b(?:bearer|basic)\s+([A-Za-z0-9._~+/\-]{12,}=*)"),
             token: r(r"[A-Za-z0-9_\-+/=]{32,}"),
         }
@@ -380,6 +380,8 @@ fn is_marker_at(text: &str, start: usize) -> bool {
 pub struct PiiScrubber {
     /// Literal personal values (own name, login, Wi-Fi names), matched without case, as whole words.
     known: Vec<String>,
+    /// Each of `known` in lower case and what finds it, whatever the case of the text.
+    known_re: Vec<(String, Regex)>,
 }
 
 impl PiiScrubber {
@@ -398,6 +400,11 @@ impl PiiScrubber {
         }
         // longest first, so "Ana Maria Silva" wins over "Ana"
         self.known.sort_by_key(|k| std::cmp::Reverse(k.len()));
+        self.known_re = self
+            .known
+            .iter()
+            .map(|k| (k.to_lowercase(), Regex::new(&format!("(?i){}", regex::escape(k))).expect("an escaped text")))
+            .collect();
         self
     }
 
@@ -454,8 +461,16 @@ impl PiiScrubber {
         for m in p.prefixed.find_iter(text) {
             push(m.start(), m.end(), Kind::Secret, m.as_str());
         }
-        for c in p.assign.captures_iter(text) {
-            let g = c.get(1).expect("group");
+        // the name decides (`DB_SENHA=`, `secret_key:`), as for the keys of a JSON; after another name, the search goes on
+        // inside its value (`url: x?token=...`)
+        let mut at = 0;
+        while let Some(c) = p.assign.captures_at(text, at) {
+            let g = c.get(2).expect("group");
+            if sensitive_key(c.get(1).expect("group").as_str()) != Some(Kind::Secret) {
+                at = g.start();
+                continue;
+            }
+            at = g.end();
             let v = g.as_str();
             // only a marker already written (maybe followed by punctuation) is skipped: a value that merely starts
             // with `<` (`<minha-senha>`) or a marker glued to more of the value (`<EMAIL_1>!segredo9`) still goes
@@ -544,29 +559,12 @@ impl PiiScrubber {
                 push(g.start(), g.end(), Kind::HomePath, g.as_str());
             }
         }
-        if !self.known.is_empty() {
-            let lower = text.to_lowercase();
-            // (lowercasing can change byte lengths outside ASCII: only use the positions when they line up)
-            if lower.len() == text.len() {
-                for k in &self.known {
-                    let kl = k.to_lowercase();
-                    let mut from = 0;
-                    while let Some(pos) = lower[from..].find(&kl) {
-                        let s = from + pos;
-                        let e = s + kl.len();
-                        let before_ok = text[..s].chars().next_back().is_none_or(|c| !c.is_alphanumeric());
-                        let after_ok = text[e..].chars().next().is_none_or(|c| !c.is_alphanumeric());
-                        if before_ok && after_ok {
-                            push(s, e, Kind::Known, &kl);
-                        }
-                        from = e;
-                    }
-                }
-            } else {
-                for k in &self.known {
-                    for (s, m) in text.match_indices(k.as_str()) {
-                        push(s, s + m.len(), Kind::Known, &k.to_lowercase());
-                    }
+        for (key, re) in &self.known_re {
+            for m in re.find_iter(text) {
+                let before_ok = text[..m.start()].chars().next_back().is_none_or(|c| !c.is_alphanumeric());
+                let after_ok = text[m.end()..].chars().next().is_none_or(|c| !c.is_alphanumeric());
+                if before_ok && after_ok {
+                    push(m.start(), m.end(), Kind::Known, key);
                 }
             }
         }
@@ -803,7 +801,11 @@ pub fn sensitive_key(key: &str) -> Option<Kind> {
     }
     const SUBSTRINGS: [&str; 9] =
         ["password", "passwd", "senha", "secret", "segredo", "credential", "passphrase", "authorization", "privatekey"];
-    let flat: String = lower.chars().filter(|c| c.is_alphanumeric()).collect();
+    let mut flat: String = lower.chars().filter(|c| c.is_alphanumeric()).collect();
+    // the person or the office, not a secret
+    for w in ["secretari", "secretári", "secretary"] {
+        flat = flat.replace(w, "");
+    }
     if SUBSTRINGS.iter().any(|s| flat.contains(s))
         || ["token", "pwd", "pin", "auth", "bearer", "cookie", "apikey", "otp"].iter().any(|w| has(w))
         || flat.ends_with("apikey")
@@ -1150,6 +1152,28 @@ mod tests {
         assert_eq!(out[0], "de <EMAIL_1> para <EMAIL_2>");
         assert_eq!(out[1], "responder <EMAIL_1>");
         assert_eq!(n, 3);
+    }
+
+    #[test]
+    fn the_whole_name_of_an_assignment_says_whether_its_value_is_a_secret() {
+        let s = PiiScrubber::new();
+        for t in ["DB_SENHA=girassol9", "SENHA_DB: girassol9", "DB_PWD=girassol9", "SECRET_KEY = 'girassol9'", "url: x?api_token=girassol9", "a: b_senha=girassol9"] {
+            let (out, _) = s.scrub_texts(&[t]);
+            assert!(!out[0].contains("girassol9"), "{t} -> {}", out[0]);
+        }
+        for t in ["Secretária: Fulana", "max_tokens=4096", "titulo: girassol9"] {
+            assert_eq!(s.scrub_texts(&[t]).0[0], t);
+        }
+    }
+
+    /// Letters whose lower case has another length do not switch the comparison to one that minds the case.
+    #[test]
+    fn known_values_are_found_next_to_letters_that_change_length() {
+        let s = PiiScrubber::new().with_known_values(["Ana Maria"]);
+        for t in ["\u{130} ANA MARIA", "\u{1e9e} ana maria", "\u{212a} aNA mARIA"] {
+            let (out, _) = s.scrub_texts(&[t]);
+            assert!(!out[0].to_lowercase().contains("ana maria"), "{}", out[0]);
+        }
     }
 
     #[test]
