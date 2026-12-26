@@ -81,6 +81,7 @@ pub fn redact_secrets(s: &str) -> Option<(String, u32)> {
     let mut n = 0u32;
     let mut i = 0usize;
     let mut last = 0usize; // início do trecho ainda não copiado
+    let mut name_end = 0usize; // where the name read last ends: its other keywords do not read it again
     while i < b.len() {
         if !s.is_char_boundary(i) {
             i += 1;
@@ -156,10 +157,13 @@ pub fn redact_secrets(s: &str) -> Option<(String, u32)> {
                         let mut j = i + k.len();
                         // the rest of the name (`SECRET_KEY`, `senha_db`); not after "token", which also names counts
                         if *k != "token" && j < b.len() && matches!(b[j], b'_' | b'-') {
-                            let most = b.len().min(j + 64);
-                            while j < most && (b[j].is_ascii_alphanumeric() || matches!(b[j], b'_' | b'-')) {
-                                j += 1;
+                            if j >= name_end {
+                                name_end = j;
+                                while name_end < b.len() && (b[name_end].is_ascii_alphanumeric() || matches!(b[name_end], b'_' | b'-')) {
+                                    name_end += 1;
+                                }
                             }
+                            j = name_end;
                         }
                         while j < b.len() && (b[j] == b'"' || b[j] == b'\'' || b[j] == b' ') {
                             j += 1;
@@ -191,31 +195,33 @@ pub fn redact_secrets(s: &str) -> Option<(String, u32)> {
                                 }
                             }
                             // the "value" is another name (`senha: senha_db: ...`): what it names goes too
-                            loop {
+                            let blank = |c: u8| c.is_ascii_whitespace() || matches!(c, b'"' | b'\'');
+                            let mut from = st;
+                            while j > from {
                                 let mut q = j;
-                                while q < b.len() && b[q].is_ascii_whitespace() {
+                                while q < b.len() && blank(b[q]) {
                                     q += 1;
                                 }
-                                if j > st && b[j - 1] != b':' {
-                                    if q >= b.len() || !matches!(b[q], b':' | b'=') {
-                                        break;
-                                    }
-                                    q += 1;
-                                    while q < b.len() && b[q].is_ascii_whitespace() {
-                                        q += 1;
-                                    }
-                                }
-                                let from = q;
-                                while q < b.len()
-                                    && !b[q].is_ascii_whitespace()
-                                    && !matches!(b[q], b'"' | b'\'' | b',' | b'}' | b';' | b'&')
-                                {
-                                    q += 1;
-                                }
-                                if j == st || q == from {
+                                let apart = q < b.len() && matches!(b[q], b':' | b'=');
+                                // (a `=` at the end is also how base64 ends: it counts after the name of a secret)
+                                let glued = b[j - 1] == b':'
+                                    || b[j - 1] == b'=' && KEYWORDS.iter().any(|k| lower[from..j].contains(k));
+                                if !apart && !glued {
                                     break;
                                 }
-                                j = q;
+                                if apart {
+                                    q += 1;
+                                }
+                                while q < b.len() && blank(b[q]) {
+                                    q += 1;
+                                }
+                                from = q;
+                                while q < b.len() && !blank(b[q]) && !matches!(b[q], b',' | b'}' | b';' | b'&') {
+                                    q += 1;
+                                }
+                                if q > from {
+                                    j = q;
+                                }
                             }
                             if j - st >= 6 && !s[st..j].starts_with(MARK) && !is_curation_marker(&s[st..j]) {
                                 out.push_str(&s[last..st]);
@@ -285,12 +291,27 @@ mod tests {
             assert_eq!(r(&format!("{name}=girassol9")), format!("{name}=[REDACTED]"));
         }
         assert_eq!(r("token_count=123456"), "token_count=123456");
-        for t in ["senha: senha_db: girassol9", "password: password = girassol9", "secret_key:\n  api_key: girassol9"] {
+        let long = format!("senha_{}=girassol9", "x".repeat(300));
+        for t in [
+            "senha: senha_db: girassol9",
+            "password: password = girassol9",
+            "secret_key:\n  api_key: girassol9",
+            "password: password= girassol9",
+            "secret: \"password\": \"girassol9\"",
+            "'secret': 'password' = 'girassol9'",
+            "senha: pwd: senha= \"girassol9\"",
+            long.as_str(),
+        ] {
             assert!(!r(t).contains("girassol9"), "{t} -> {}", r(t));
         }
+        // what comes after a value stays
+        assert_eq!(r("secret=YWJjZGVmZw== depois"), "secret=[REDACTED] depois");
+        assert_eq!(r(r#"{"senha":"girassol9","dia":"hoje"}"#), r#"{"senha":"[REDACTED]","dia":"hoje"}"#);
         // a hostile text takes time in proportion to its length
         let started = std::time::Instant::now();
-        r(&"senha_".repeat(200_000));
+        for t in ["senha_", "senha= ", "senha: ", "senha=", "senha:\""] {
+            r(&t.repeat(200_000));
+        }
         assert!(started.elapsed().as_secs() < 20, "{:?}", started.elapsed());
         let jwt = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abcdefghijk";
         assert_eq!(r(&format!("jwt {jwt}")), "jwt [REDACTED]");
