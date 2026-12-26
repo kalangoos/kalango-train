@@ -175,7 +175,7 @@ fn patterns() -> &'static Patterns {
             pem: r(r"-----BEGIN [A-Z ]{0,40}PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]{0,40}PRIVATE KEY-----|\z)"),
             jwt: r(r"\beyJ[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}"),
             prefixed: r(r"(?:\b(?:sk|pk|rk)-(?:proj-|ant-|or-v1-)?[A-Za-z0-9_\-]{16,}|\bhf_[A-Za-z0-9]{20,}|\bAIza[A-Za-z0-9_\-]{30,}|\b(?:AKIA|ASIA)[A-Z0-9]{16}\b|(?:sk|pk|rk)_(?:live|test)_[A-Za-z0-9]{10,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|xox[abpr]-[A-Za-z0-9\-]{10,}|glpat-[A-Za-z0-9_\-]{16,})"),
-            assign: r(r#"([\w.\-]{1,64})["']?\s*[:=]\s*["']?([^\s"',;}]{4,})"#),
+            assign: r(r#"([\w.\-]{1,64})["']?\s*[:=]\s*["']?"#),
             bearer: r(r"(?i)\b(?:bearer|basic)\s+([A-Za-z0-9._~+/\-]{12,}=*)"),
             token: r(r"[A-Za-z0-9_\-+/=]{32,}"),
         }
@@ -461,17 +461,22 @@ impl PiiScrubber {
         for m in p.prefixed.find_iter(text) {
             push(m.start(), m.end(), Kind::Secret, m.as_str());
         }
-        // the name decides (`DB_SENHA=`, `secret_key:`), as for the keys of a JSON; after another name, the search goes on
-        // inside its value (`url: x?token=...`)
-        let mut at = 0;
-        while let Some(c) = p.assign.captures_at(text, at) {
-            let g = c.get(2).expect("group");
-            if sensitive_key(c.get(1).expect("group").as_str()) != Some(Kind::Secret) {
-                at = g.start();
+        // the name decides (`DB_SENHA=`, `secret_key:`), as for the keys of a JSON. The search goes on inside the value,
+        // which may hold another name (`url: x?token=...`, `credentials:` and its keys below); `seen` is where the last
+        // value ended, so no text is read twice
+        let mut seen = 0;
+        for c in p.assign.captures_iter(text) {
+            let start = c.get(0).expect("match").end();
+            if start < seen || sensitive_key(c.get(1).expect("group").as_str()) != Some(Kind::Secret) {
                 continue;
             }
-            at = g.end();
-            let v = g.as_str();
+            let rest = &text[start..];
+            let v = &rest[..rest.find(|c: char| c.is_whitespace() || matches!(c, '"' | '\'' | ',' | ';' | '}')).unwrap_or(rest.len())];
+            let end = start + v.len();
+            seen = end;
+            if v.chars().take(4).count() < 4 {
+                continue;
+            }
             // only a marker already written (maybe followed by punctuation) is skipped: a value that merely starts
             // with `<` (`<minha-senha>`) or a marker glued to more of the value (`<EMAIL_1>!segredo9`) still goes
             let from = match marker_prefix_len(v) {
@@ -481,7 +486,7 @@ impl PiiScrubber {
             };
             if let Some(n) = from {
                 if !v.eq_ignore_ascii_case("bearer") && !v.eq_ignore_ascii_case("basic") {
-                    push(g.start() + n, g.end(), Kind::Secret, &v[n..]);
+                    push(start + n, end, Kind::Secret, &v[n..]);
                 }
             }
         }
@@ -1157,12 +1162,24 @@ mod tests {
     #[test]
     fn the_whole_name_of_an_assignment_says_whether_its_value_is_a_secret() {
         let s = PiiScrubber::new();
-        for t in ["DB_SENHA=girassol9", "SENHA_DB: girassol9", "DB_PWD=girassol9", "SECRET_KEY = 'girassol9'", "url: x?api_token=girassol9", "a: b_senha=girassol9"] {
+        for t in ["DB_SENHA=girassol9", "SENHA_DB: girassol9", "DB_PWD=girassol9", "SECRET_KEY = 'girassol9'", "url: x?api_token=girassol9", "a: b_senha=girassol9",
+            "credentials:\n  access_key: girassol9", "auth: senha: girassol9", "password: password = girassol9", "senha: YWJj= senha_db=girassol9"] {
             let (out, _) = s.scrub_texts(&[t]);
             assert!(!out[0].contains("girassol9"), "{t} -> {}", out[0]);
         }
         for t in ["Secretária: Fulana", "max_tokens=4096", "titulo: girassol9"] {
             assert_eq!(s.scrub_texts(&[t]).0[0], t);
+        }
+    }
+
+    /// A hostile text takes time in proportion to its length.
+    #[test]
+    fn many_assignments_in_a_row_are_read_once() {
+        let s = PiiScrubber::new();
+        for t in ["a=".repeat(200_000), "senha=".repeat(60_000), "senha_".repeat(60_000)] {
+            let started = std::time::Instant::now();
+            s.scrub_texts(&[t.as_str()]);
+            assert!(started.elapsed().as_secs() < 20, "{} took {:?}", &t[..6], started.elapsed());
         }
     }
 
